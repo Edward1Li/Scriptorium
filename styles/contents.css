@@ -1,0 +1,96 @@
+/* Scriptorium v1.0. Keep the original book marker for compatibility. */
+body:has(h1 :is(.scriptorium-toc, .aitoe-toc)) {
+  --toc-ink: var(--vscode-foreground, inherit);
+  --toc-action: var(--vscode-textLink-activeForeground, LinkText);
+  --toc-focus: var(--vscode-focusBorder, currentColor);
+  --toc-step: 1.65em;
+  --toc-section: 2.55em;
+  max-width: 42em;
+  margin-inline: auto;
+  padding: 1.2em clamp(12px, 4vw, 40px) 3em;
+  color: var(--toc-ink);
+  font: 400 clamp(16px, 2.3vw, 18px)/1.37 "Latin Modern Roman", "Computer Modern",
+    "CMU Serif", "STIX Two Text", Charter, Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+
+  /* Keep a little theme tint on strongly coloured editor themes. */
+  &.vscode-dark { color: color-mix(in srgb, var(--toc-ink) 25%, #e4e4e4); }
+  &.vscode-light { color: color-mix(in srgb, var(--toc-ink) 25%, #242424); }
+
+  & :is(h1, h2, h3, ul, li) {
+    margin: 0;
+    padding: 0;
+    border: none;
+    list-style: none;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  & h1 {
+    font: 500 1.3em/1.35 "Helvetica Neue", sans-serif;
+    text-align: right;
+    padding-block: .38em;
+    border-block: 1px solid currentColor;
+    margin-bottom: 1em;
+  }
+  & :is(h2, h3) {
+    font-weight: 700;
+    margin-top: .68em;
+    margin-bottom: .08em;
+  }
+  & h2:has(.part) {
+    margin-top: 1.25em;
+    font-size: 1.16em;
+  }
+  & ul { padding-inline-start: var(--toc-step); }
+  & ul ul { padding-inline-start: var(--toc-section); }
+  & a, & a:visited {
+    color: inherit;
+    text-decoration: none;
+  }
+  & :is(h2, h3, li) > a {
+    display: grid;
+    grid-template-columns: var(--toc-step) minmax(0, 1fr) max-content;
+    line-height: inherit;
+  }
+  & a:has(.unnumbered) { grid-template-columns: minmax(0, 1fr) max-content; }
+  & li > a { grid-template-columns: var(--toc-section) minmax(0, 1fr) max-content; }
+  & li li > a { grid-template-columns: 3.45em minmax(0, 1fr) max-content; }
+  & a > span:last-child {
+    align-self: end;
+    text-align: right;
+    padding-inline-start: .45em;
+  }
+  & a > span:nth-last-child(2) { overflow-wrap: anywhere; }
+  /* A zero-width inline box paints from the last word to the edge of the title cell. */
+  & li a > span:first-child { overflow: clip; }
+  & li a > span:first-child::after {
+    content: "";
+    display: inline-block;
+    width: 100%;
+    margin-inline-end: -100%;
+    position: relative;
+    left: .42em;
+    height: .14em;
+    vertical-align: .1em;
+    background: radial-gradient(circle, currentColor .045em, transparent .062em) left center / .62em 100%;
+    opacity: .55;
+  }
+  & a:is(:hover, :focus-visible) {
+    color: var(--toc-action);
+    text-decoration: underline;
+    text-underline-offset: .14em;
+  }
+  & a:focus-visible { outline: 2px solid var(--toc-focus); outline-offset: 1px; }
+  @media (max-width: 480px) {
+    & ul { padding-inline-start: .65em; }
+    & ul ul { padding-inline-start: .9em; }
+  }
+  @media (forced-colors: active) {
+    & li a > span:first-child::after { background: none; border-bottom: 1px dotted; }
+  }
+}
+body:is(.vscode-high-contrast, .vscode-high-contrast-light):has(h1 :is(.scriptorium-toc, .aitoe-toc)) {
+  & li a > span:first-child::after { opacity: 1; }
+  & a:focus-visible { outline-color: currentColor; }
+}

@@ -1,0 +1,20 @@
+# Books and incoming files stay local. Only publish project infrastructure.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/AGENTS.md
+!/START.md
+!/STYLE.md
+!/init_book.py
+!/Templates/
+!/styles/
+!/Inbox/
+/Inbox/*
+!/Inbox/.gitkeep
+!/.vscode/
+/.vscode/*
+!/.vscode/settings.json
+*.[pP][dD][fF]
+.DS_Store
+__pycache__/
