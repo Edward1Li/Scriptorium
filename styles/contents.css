@@ -94,3 +94,82 @@ body:is(.vscode-high-contrast, .vscode-high-contrast-light):has(h1 :is(.scriptor
   & li a > span:first-child::after { opacity: 1; }
   & a:focus-visible { outline-color: currentColor; }
 }
+
+/* Scriptorium Contents v1.2 · web books only. Section IDs are literal text. */
+body:has(h1 .scriptorium-toc.toc-web) {
+  --web-indent: 1.45em;
+  --web-talk: 6.8em;
+
+  & :is(h2, h3, li) > a { display: block; overflow-wrap: anywhere; }
+  & h2:has(.unit) {
+    margin-block: 1.42em .35em;
+    font-size: 1.17em;
+    line-height: 1.24;
+  }
+  & h2 a > .unit {
+    display: block;
+    padding: 0;
+    margin-bottom: .28em;
+    text-align: start;
+    font-size: .95em;
+    font-weight: 600;
+    letter-spacing: .065em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, currentColor 90%, transparent);
+  }
+  & ul { padding-inline-start: var(--web-indent); }
+  & ul ul { font-size: .96em; }
+  & li { margin-top: .16em; }
+  & h3 {
+    padding-inline-start: var(--web-indent);
+    margin-top: .95em;
+    font-weight: 400;
+  }
+  & h3 + ul { padding-inline-start: calc(var(--web-indent) + var(--web-talk)); }
+  & h3 + ul > li > a { font-size: .94em; }
+  & :is(h3, ul) + h2 { margin-top: 1.3em; }
+
+  /* Only rows with a destination get a leader. Reuse the PDF list leader on the final line. */
+  & :is(h3, li) > a:has(> span + span) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: baseline;
+  }
+  & h3 > a:has(> strong + span + span) {
+    grid-template-columns: var(--web-talk) minmax(0, 1fr) max-content;
+  }
+  & h3 > a > strong { font-weight: 700; }
+  & :is(li, h3) a > span + span {
+    align-self: end;
+    padding-inline-start: .55em;
+    font-size: max(15px, .91em);
+    font-weight: 500;
+    font-variant-numeric: lining-nums tabular-nums;
+    white-space: nowrap;
+    line-height: 1.45;
+  }
+  & h3 a > span:first-of-type { overflow: clip; }
+  & h3 a > span:has(+ span)::after {
+    content: "";
+    display: inline-block;
+    width: 100%;
+    margin-inline-end: -100%;
+    position: relative;
+    left: .42em;
+    height: .14em;
+    vertical-align: .1em;
+    background: radial-gradient(circle, currentColor .045em, transparent .062em) left center / .62em 100%;
+    opacity: .55;
+  }
+  & li a > span:only-child::after { content: none; }
+  &:is(.vscode-high-contrast, .vscode-high-contrast-light) .unit { color: inherit; }
+  @media (forced-colors: active) {
+    & h3 a > span:has(+ span)::after { background: none; border-bottom: 1px dotted; }
+  }
+  @media (max-width: 520px) {
+    --web-indent: .85em;
+    & h3 > a:has(> strong + span + span) { grid-template-columns: minmax(0, 1fr) max-content; }
+    & h3 > a > strong { grid-column: 1 / -1; }
+    & h3 + ul { padding-inline-start: calc(2 * var(--web-indent)); }
+  }
+}

@@ -10,8 +10,7 @@
 ## 导航
 
 - [Table of Contents](Table-of-Contents.md)
-- [Definitions](Definitions.md)
-- [Theorems](Theorems.md)
+- [Concepts](Concepts.md)
 - [Key Insights](Key-Insights.md)
 - [Questions](Questions.md)
 - [References](References.md)

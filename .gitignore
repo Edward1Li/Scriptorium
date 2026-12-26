@@ -4,9 +4,10 @@
 !/LICENSE
 !/README.md
 !/AGENTS.md
-!/START.md
 !/STYLE.md
+!/KNOWN-ISSUES.md
 !/init_book.py
+!/test_init_book.py
 !/Templates/
 !/styles/
 !/Inbox/
